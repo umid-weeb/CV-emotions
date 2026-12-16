@@ -1,0 +1,2490 @@
+{
+  "epochs": 90,
+  "best_epoch": 46,
+  "counts": {
+    "external_train": 3005,
+    "local_train_frames": 42,
+    "new_camera_train_frames": 0,
+    "new_camera_test_people": 0,
+    "validation": 200,
+    "external_test": 300
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3185735394557316,
+      "validation": {
+        "correct": 54,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            2,
+            50
+          ],
+          "Oddiy": [
+            2,
+            50
+          ],
+          "Jahldor": [
+            26,
+            50
+          ],
+          "Xafa": [
+            24,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.27
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2514762878417969,
+      "validation": {
+        "correct": 69,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            3,
+            50
+          ],
+          "Oddiy": [
+            2,
+            50
+          ],
+          "Jahldor": [
+            29,
+            50
+          ],
+          "Xafa": [
+            35,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.345
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2203375237683456,
+      "validation": {
+        "correct": 79,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            24,
+            50
+          ],
+          "Oddiy": [
+            6,
+            50
+          ],
+          "Jahldor": [
+            29,
+            50
+          ],
+          "Xafa": [
+            20,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.395
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.192329976707697,
+      "validation": {
+        "correct": 70,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            6,
+            50
+          ],
+          "Oddiy": [
+            8,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            21,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.35
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.157618743677934,
+      "validation": {
+        "correct": 71,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            12,
+            50
+          ],
+          "Oddiy": [
+            3,
+            50
+          ],
+          "Jahldor": [
+            18,
+            50
+          ],
+          "Xafa": [
+            38,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.355
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.1423871852457523,
+      "validation": {
+        "correct": 95,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            5,
+            50
+          ],
+          "Jahldor": [
+            25,
+            50
+          ],
+          "Xafa": [
+            35,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.475
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.0948678416510422,
+      "validation": {
+        "correct": 83,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            3,
+            50
+          ],
+          "Jahldor": [
+            41,
+            50
+          ],
+          "Xafa": [
+            11,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.415
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.077575460076332,
+      "validation": {
+        "correct": 80,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            16,
+            50
+          ],
+          "Oddiy": [
+            9,
+            50
+          ],
+          "Jahldor": [
+            40,
+            50
+          ],
+          "Xafa": [
+            15,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.4
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.062431164085865,
+      "validation": {
+        "correct": 90,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            37,
+            50
+          ],
+          "Oddiy": [
+            3,
+            50
+          ],
+          "Jahldor": [
+            7,
+            50
+          ],
+          "Xafa": [
+            43,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.45
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.0408436978856723,
+      "validation": {
+        "correct": 95,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            25,
+            50
+          ],
+          "Oddiy": [
+            23,
+            50
+          ],
+          "Jahldor": [
+            31,
+            50
+          ],
+          "Xafa": [
+            16,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.475
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.017270774890979,
+      "validation": {
+        "correct": 87,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            23,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            21,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.435
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.9900168168048064,
+      "validation": {
+        "correct": 90,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            26,
+            50
+          ],
+          "Oddiy": [
+            4,
+            50
+          ],
+          "Jahldor": [
+            38,
+            50
+          ],
+          "Xafa": [
+            22,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.45
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.9912898304561774,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            39,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            22,
+            50
+          ],
+          "Xafa": [
+            32,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.9606065712869167,
+      "validation": {
+        "correct": 92,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            5,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            25,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.46
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.9554916508495808,
+      "validation": {
+        "correct": 95,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            24,
+            50
+          ],
+          "Oddiy": [
+            5,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            33,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.47500000000000003
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.9254781827330589,
+      "validation": {
+        "correct": 90,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            22,
+            50
+          ],
+          "Oddiy": [
+            4,
+            50
+          ],
+          "Jahldor": [
+            19,
+            50
+          ],
+          "Xafa": [
+            45,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.45
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.9178785545130571,
+      "validation": {
+        "correct": 99,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.495
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.9043288975954056,
+      "validation": {
+        "correct": 98,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            7,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.49
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.8804886552194754,
+      "validation": {
+        "correct": 96,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            23,
+            50
+          ],
+          "Oddiy": [
+            6,
+            50
+          ],
+          "Jahldor": [
+            38,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.48
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.8875807163616022,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            34,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            22,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.8597371901075045,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            24,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.8332145822544893,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            4,
+            50
+          ],
+          "Jahldor": [
+            28,
+            50
+          ],
+          "Xafa": [
+            39,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.8283698981006941,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            23,
+            50
+          ],
+          "Xafa": [
+            37,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.8089579306542873,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            32,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            40,
+            50
+          ],
+          "Xafa": [
+            15,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.8049031396706899,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            38,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.7705350952843825,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            32,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            27,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.7593112277487913,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            22,
+            50
+          ],
+          "Jahldor": [
+            29,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.7467381581664085,
+      "validation": {
+        "correct": 107,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            17,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.535
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.7338736864427725,
+      "validation": {
+        "correct": 98,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            22,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.49
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.7356572051843008,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            32,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            22,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.6976521064837774,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            21,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.7072507478296757,
+      "validation": {
+        "correct": 94,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            17,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.47
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.6898019934693972,
+      "validation": {
+        "correct": 99,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            25,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.495
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.6796619705855846,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            37,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            31,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.6667412109673023,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            34,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 36,
+      "train_loss": 0.6531032634278139,
+      "validation": {
+        "correct": 107,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            25,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.535
+    },
+    {
+      "epoch": 37,
+      "train_loss": 0.6334780851999918,
+      "validation": {
+        "correct": 110,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            19,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.55
+    },
+    {
+      "epoch": 38,
+      "train_loss": 0.629762644569079,
+      "validation": {
+        "correct": 109,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            21,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            25,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.545
+    },
+    {
+      "epoch": 39,
+      "train_loss": 0.6179924594859282,
+      "validation": {
+        "correct": 96,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            17,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.48
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.6106622343262037,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 41,
+      "train_loss": 0.5984024728337923,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            25,
+            50
+          ],
+          "Oddiy": [
+            23,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            20,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 42,
+      "train_loss": 0.5804002595444521,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            24,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 43,
+      "train_loss": 0.5719113082935413,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            24,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 44,
+      "train_loss": 0.5616960904250542,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            19,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            22,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 45,
+      "train_loss": 0.5634543815006813,
+      "validation": {
+        "correct": 110,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            31,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.55
+    },
+    {
+      "epoch": 46,
+      "train_loss": 0.5537769142538309,
+      "validation": {
+        "correct": 110,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            34,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.55
+    },
+    {
+      "epoch": 47,
+      "train_loss": 0.5381878390908241,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 48,
+      "train_loss": 0.5245105649034182,
+      "validation": {
+        "correct": 96,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            24,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.48
+    },
+    {
+      "epoch": 49,
+      "train_loss": 0.5179260180642208,
+      "validation": {
+        "correct": 110,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.55
+    },
+    {
+      "epoch": 50,
+      "train_loss": 0.5108418222516775,
+      "validation": {
+        "correct": 107,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.5349999999999999
+    },
+    {
+      "epoch": 51,
+      "train_loss": 0.5010039824992418,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            25,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 52,
+      "train_loss": 0.49867552518844604,
+      "validation": {
+        "correct": 111,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            36,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.555
+    },
+    {
+      "epoch": 53,
+      "train_loss": 0.49033102082709473,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 54,
+      "train_loss": 0.48762813831369084,
+      "validation": {
+        "correct": 100,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            26,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.5
+    },
+    {
+      "epoch": 55,
+      "train_loss": 0.4679294464488824,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            8,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 56,
+      "train_loss": 0.4685569653908412,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 57,
+      "train_loss": 0.4710052975763877,
+      "validation": {
+        "correct": 97,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            25,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            23,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.485
+    },
+    {
+      "epoch": 58,
+      "train_loss": 0.4564883429557085,
+      "validation": {
+        "correct": 109,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            26,
+            50
+          ],
+          "Oddiy": [
+            18,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.5449999999999999
+    },
+    {
+      "epoch": 59,
+      "train_loss": 0.46137253070871037,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            25,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            31,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.44489925416807335,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 61,
+      "train_loss": 0.43851100591321784,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            31,
+            50
+          ],
+          "Xafa": [
+            32,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 62,
+      "train_loss": 0.4425973470012347,
+      "validation": {
+        "correct": 98,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.49000000000000005
+    },
+    {
+      "epoch": 63,
+      "train_loss": 0.4317630498359601,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            26,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 64,
+      "train_loss": 0.4386873592933019,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            10,
+            50
+          ],
+          "Jahldor": [
+            37,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 65,
+      "train_loss": 0.4209421693036954,
+      "validation": {
+        "correct": 108,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            31,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.54
+    },
+    {
+      "epoch": 66,
+      "train_loss": 0.4212509710341692,
+      "validation": {
+        "correct": 108,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            32,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.54
+    },
+    {
+      "epoch": 67,
+      "train_loss": 0.41941089555621147,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 68,
+      "train_loss": 0.4181719080855449,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            31,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 69,
+      "train_loss": 0.41258015173176926,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 70,
+      "train_loss": 0.41086695964137715,
+      "validation": {
+        "correct": 106,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.53
+    },
+    {
+      "epoch": 71,
+      "train_loss": 0.4003249164670706,
+      "validation": {
+        "correct": 110,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            17,
+            50
+          ],
+          "Jahldor": [
+            35,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.55
+    },
+    {
+      "epoch": 72,
+      "train_loss": 0.39864040973285836,
+      "validation": {
+        "correct": 109,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.545
+    },
+    {
+      "epoch": 73,
+      "train_loss": 0.4002997186034918,
+      "validation": {
+        "correct": 108,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            31,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            36,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.54
+    },
+    {
+      "epoch": 74,
+      "train_loss": 0.3973418225844701,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 75,
+      "train_loss": 0.3951853395750125,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            25,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 76,
+      "train_loss": 0.38865030122299987,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            15,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            30,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 77,
+      "train_loss": 0.3917672435442607,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 78,
+      "train_loss": 0.38623627461493015,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 79,
+      "train_loss": 0.3844096530228853,
+      "validation": {
+        "correct": 105,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.525
+    },
+    {
+      "epoch": 80,
+      "train_loss": 0.3922855177273353,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 81,
+      "train_loss": 0.3803771814952294,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 82,
+      "train_loss": 0.3856439037869374,
+      "validation": {
+        "correct": 100,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            27,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.5
+    },
+    {
+      "epoch": 83,
+      "train_loss": 0.38795537936190766,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            26,
+            50
+          ],
+          "Oddiy": [
+            16,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 84,
+      "train_loss": 0.3795882612466812,
+      "validation": {
+        "correct": 102,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            32,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.51
+    },
+    {
+      "epoch": 85,
+      "train_loss": 0.38076733487347764,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 86,
+      "train_loss": 0.37964414184292156,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            34,
+            50
+          ],
+          "Xafa": [
+            27,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    },
+    {
+      "epoch": 87,
+      "train_loss": 0.38246196197966736,
+      "validation": {
+        "correct": 101,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            14,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            26,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.505
+    },
+    {
+      "epoch": 88,
+      "train_loss": 0.3744784078250329,
+      "validation": {
+        "correct": 103,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            30,
+            50
+          ],
+          "Oddiy": [
+            12,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.515
+    },
+    {
+      "epoch": 89,
+      "train_loss": 0.3796537748227517,
+      "validation": {
+        "correct": 100,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            28,
+            50
+          ],
+          "Oddiy": [
+            11,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            28,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.5
+    },
+    {
+      "epoch": 90,
+      "train_loss": 0.37253372247020405,
+      "validation": {
+        "correct": 104,
+        "total": 200,
+        "per_class": {
+          "Xursand": [
+            29,
+            50
+          ],
+          "Oddiy": [
+            13,
+            50
+          ],
+          "Jahldor": [
+            33,
+            50
+          ],
+          "Xafa": [
+            29,
+            50
+          ]
+        }
+      },
+      "validation_macro_recall": 0.52
+    }
+  ],
+  "Kaggle_test": {
+    "correct": 170,
+    "total": 300,
+    "per_class": {
+      "Xursand": [
+        49,
+        75
+      ],
+      "Oddiy": [
+        15,
+        75
+      ],
+      "Jahldor": [
+        54,
+        75
+      ],
+      "Xafa": [
+        52,
+        75
+      ]
+    }
+  },
+  "classroom_original_source_test": {
+    "correct": 5,
+    "total": 11,
+    "per_class": {
+      "Xursand": [
+        3,
+        5
+      ],
+      "Oddiy": [
+        1,
+        4
+      ],
+      "Jahldor": [
+        0,
+        1
+      ],
+      "Xafa": [
+        1,
+        1
+      ]
+    }
+  },
+  "new_camera_participant_test": null,
+  "legacy_test_not_person_independent": true
+}

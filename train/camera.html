@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV Emotions · Jonli demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--card:#171d31;--line:#323b55;--muted:#acb7d3;--green:#8cf4cb;--purple:#b4a5ff;--ink:#f1f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1e2342,var(--bg) 62%);color:var(--ink);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:1200px;margin:auto;padding:30px clamp(16px,4vw,52px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 25px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.06em}h2{font-size:18px;margin-bottom:10px}.kicker{color:var(--green);text-transform:uppercase;letter-spacing:.15em;font-weight:750;font-size:11px;margin-bottom:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}.card+.card{margin-top:14px}
+.stage{aspect-ratio:16/9;background:#080b16;border-radius:15px;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.stage canvas{width:100%;height:100%;object-fit:contain}.stage canvas.mirror{transform:scaleX(-1)} .controls label{display:inline-flex;gap:6px;align-items:center}.controls select{max-width:100%;padding:8px;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:#10162a}.secondary{background:#2b3657;color:var(--ink)}.stage .intro{position:absolute;padding:25px;text-align:center;color:var(--muted);pointer-events:none}
+.stage .intro strong{display:block;color:var(--ink);margin-bottom:5px;font-size:19px}
+.controls{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{font:inherit;font-weight:750;padding:9px 16px;border:0;border-radius:10px;background:var(--green);color:#10251c;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+small,.muted{color:var(--muted)}.pill{display:inline-block;background:#272d48;color:var(--purple);padding:5px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+.big{font-size:30px;font-weight:760;line-height:1.1;margin:9px 0}dl{display:grid;grid-template-columns:1fr auto;margin:14px 0 0;gap:7px;color:var(--muted)}dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:6px 2px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:560}.detail{margin-top:9px}.scoreline{display:grid;grid-template-columns:93px 1fr 57px;align-items:center;gap:8px;margin:8px 0}.scoreline progress{width:100%;height:13px;accent-color:var(--green)}.scoreline output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.scores{margin-top:12px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}header{align-items:start}.stage{aspect-ratio:4/3}}
+.facebadge{position:absolute;z-index:3;transform:translateX(-50%);padding:7px 11px;border:1px solid #8cf4cb;border-radius:9px;background:#0c201c;color:#e0fff4;font-size:clamp(13px,2vw,19px);font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0008}.facebadge.uncertain{border-color:#f3d49a;background:#2c2116;color:#ffe8bf}
+aside .card{padding:20px}.scoreline{grid-template-columns:minmax(106px,1fr) minmax(58px,.8fr) 61px;gap:9px;margin:10px 0;font-size:15px}.scoreline output{color:var(--ink);font-size:15px;font-weight:750}.scoreline progress{height:17px}.scoreline span{line-height:1.2}.scoreline.leader{color:var(--green);font-weight:780}
+#predictionNote{font-size:15px}.effectsHint{line-height:1.6}
+.captureForm{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.captureForm summary{cursor:pointer;font-weight:750;color:var(--green)}.captureForm input[type=text]{width:92px;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#10162a}.captureForm label{font-size:14px}.captureNote{margin-top:7px}
+.facebadge[data-effect="fire"]{border-color:#ff6a58;color:#fff0e6;background:#421812;box-shadow:0 0 14px #df36276b}.facebadge[data-effect="party"]{border-color:#6af0ad;color:#e0fff0;background:#0b3327;box-shadow:0 0 14px #35c48565}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.infoCard{padding:22px;min-width:0}.infoCard h2{margin-bottom:2px;font-size:25px;letter-spacing:-.035em}.infoCard .arch{color:var(--muted);margin:2px 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.stat{min-width:0;padding:13px 10px;background:#101628;border:1px solid #2b354d;border-radius:13px}.stat dt{font-size:11px;color:var(--muted);line-height:1.22}.stat dd{font-size:clamp(17px,2.1vw,24px);font-weight:780;margin-top:3px;color:var(--ink);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}.stat.wide{grid-column:1/-1}
+.runtime{margin:15px 0 0;padding-top:11px;border-top:1px solid var(--line);gap:7px}.runtime dt,.runtime dd{font-size:13px}.runtime dd{max-width:170px;text-align:right}.note-small{min-height:16px;margin-top:9px;color:var(--muted);font-size:11px}
+.controls .secondary{font-size:12px;padding:8px 10px}.cameraTitle{display:flex;justify-content:space-between;align-items:center;gap:8px}.cameraTitle h2{margin:0 0 9px}.cameraTitle span{font-size:11px;max-width:50%;text-align:right;color:var(--muted)}.camera-select{max-width:100%;min-width:0}.camera-select select{max-width:177px}
+[hidden]{display:none!important}@media(max-width:450px){.infoCard{padding:15px}.stat dd{font-size:19px}}
+
+.referenceCard{padding:16px 20px}
+.referenceCard h2{margin-bottom:2px}
+.referenceCard figure{margin:9px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:13px}
+.referenceCard img{width:108px;height:108px;object-fit:contain;background:#090d19;border:1px solid var(--line);border-radius:12px}
+.referenceCard figcaption span{display:block}.referenceCard strong{font-size:17px}.referenceCard .refEmpty{margin-top:8px}
+
+.referenceCard{border-color:#526784;padding:17px 19px}
+.referenceCard h2{font-size:22px;line-height:1.15}
+.referenceCard figure{grid-template-columns:clamp(100px,12vw,142px) minmax(0,1fr);gap:13px}
+.referenceCard img{width:100%;height:auto;aspect-ratio:1}
+.referenceCard figcaption{min-width:0;overflow-wrap:anywhere}
+@media(min-width:740px) and (max-width:920px){.layout{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:14px}}
+.referenceCard img{width:100%;height:auto;aspect-ratio:264/156;object-fit:contain}.referenceCard figure{grid-template-columns:minmax(118px,150px) minmax(0,1fr)}
+</style>
+<main>
+<header><div><div class="kicker">Kompyuter ko‘rishi / Dars loyihasi</div><h1>CV Emotions</h1></div><span class="pill">Faqat shu Mac’da</span></header>
+<div class="layout"><section class="card"><div class="cameraTitle"><h2>Kamera</h2><span id="cameraState" role="status">Kutilmoqda</span></div><div class="stage" id="stage">
+<video id="video" autoplay playsinline muted hidden></video><canvas id="display" class="mirror" width="640" height="480" aria-label="Jonli kamera tasviri"></canvas>
+<div id="faceBadge" class="facebadge" hidden aria-hidden="true"></div><div class="intro" id="intro"><strong>Kamera hali yopiq</strong>Yuzingizni kadr markaziga qarating.</div></div>
+<div class="controls">
+<button id="toggle" type="button">Kamerani yoqish</button>
+<label class="camera-select">Kamera <select id="device" aria-label="Kamera tanlash"><option value="">Standart kamera</option></select></label>
+<button id="refreshDevices" class="secondary" type="button">Kameralarni yangilash</button>
+<label><input id="mirror" type="checkbox" checked> Ko‘zgu</label>
+<label><input id="manual" type="checkbox"> Markaziy ramka</label>
+</div>
+<details id="captureForm" class="captureForm" hidden><summary>Xafa / Jahldor uchun namuna olish</summary>
+<p class="captureNote muted">Bitta odamni markazga qo‘ying. Tugmani bosgandagina yuzning 32×32 kesimlari Mac’da saqlanadi; butun kadr va audio saqlanmaydi.</p>
+<div class="controls"><label>Odam kodi <input id="participant" type="text" maxlength="5" placeholder="P01" autocomplete="off"></label>
+<label>Ifoda <select id="captureLabel"><option>Xafa</option><option>Jahldor</option><option>Oddiy</option><option>Xursand</option></select></label>
+<label><input id="captureConsent" type="checkbox"> Ishtirokchi rozi</label>
+<button id="saveCapture" type="button">Namuna olish</button></div>
+<p id="captureStatus" role="status" class="captureNote">Bitta olish 8 kadr beradi, lekin 1 namuna deb hisoblanadi.</p>
+<p id="captureTotals" class="muted"></p></details></section>
+<aside><section class="card referenceCard" aria-label="Ifoda animatsiyasi">
+<h2>Ifoda animatsiyasi</h2>
+<p id="expressionEmpty" class="muted refEmpty">Yuz topilganda mos animatsiya chiqadi.</p>
+<figure id="expressionFigure" hidden><img id="expressionImage" alt=""><figcaption><strong id="expressionLabel"></strong></figcaption></figure>
+</section>
+<section class="card infoCard" aria-label="Model va kamera holati">
+<div class="kicker">Model ma’lumotlari</div>
+<h2 id="modelName">CNN</h2><p id="runMode" class="arch">Model yuklanmoqda…</p>
+<dl class="stats">
+<div class="stat"><dt>Parametrlar</dt><dd id="modelParameters">—</dd></div>
+<div class="stat"><dt>Trening epochi</dt><dd id="modelEpochs">—</dd></div>
+<div class="stat"><dt>Tanlangan epoch</dt><dd id="chosenEpoch">—</dd></div>
+<div class="stat"><dt>Trening namunalari</dt><dd id="modelData">—</dd></div>
+<div class="stat wide"><dt>Kirish → chiqish</dt><dd id="modelInput">—</dd></div></dl>
+<dl class="runtime"><dt>Yuz</dt><dd id="faceStatus">—</dd><dt>Kamera</dt><dd id="fps">—</dd><dt>Taxmin javobi</dt><dd id="analysisLatency">—</dd></dl>
+<p class="note-small" id="modelDataNote"></p>
+<div class="sr-only" aria-live="polite" id="prediction"></div><p class="sr-only" id="predictionNote"></p>
+</section></aside></div></main>
+<script>
+"use strict";
+const g=id=>document.getElementById(id);
+const video=g("video"),display=g("display"),ctx=display.getContext("2d");
+const sample=document.createElement("canvas");sample.width=96;sample.height=72;
+const mini=sample.getContext("2d",{willReadFrequently:true});
+const patch=document.createElement("canvas");patch.width=32;patch.height=32;
+const cropCtx=patch.getContext("2d",{willReadFrequently:true});
+let shownExpression="",effectMode="plain",effectStarted=0;
+let currentGif="";
+let faceRevision=0,lastScoreAt=0,rawLeader="",rawStreak=0,previousFrameTotal=null,sentFrameTotal=null;
+let detectReady=false,scanBusy=false,faceUpdated=0,badgeText="",badgeUncertain=true,previousWinner="",winnerCount=0,activeMode="none";
+const labels=["Xursand","Oddiy","Jahldor","Xafa"];
+let media=null,requestId=0,modelReady=false,modelError="",smooth={},stable=0,face=null,lastScan=0,lastInference=0,busy=false,lastFPS=0,fpsFrames=0,generation=0,lastMediaTime=-1,misses=0,switching=false;
+
+const GIF_FOR={Xursand:"happy",Jahldor:"angry",Oddiy:"neutral",Xafa:"sad"};
+function clearExpressionGif(){
+  if(currentGif)g("expressionImage").removeAttribute("src");
+  currentGif="";
+  g("expressionFigure").hidden=true;
+  g("expressionEmpty").hidden=false;
+}
+function showExpressionGif(label){
+  const id=GIF_FOR[label];if(!id){clearExpressionGif();return;}
+  const ext=reduceMotion.matches?".png":".gif";
+  const src="/expression-gif/"+id+ext;
+  if(currentGif!==src){
+    currentGif=src;g("expressionImage").src=src;g("expressionImage").alt=label+" animatsiyasi";
+    g("expressionLabel").textContent=label;
+  }
+  g("expressionEmpty").hidden=true;g("expressionFigure").hidden=false;
+}
+function clearScores(){
+  clearExpressionGif();
+  faceRevision++;lastScoreAt=0;rawLeader="";rawStreak=0;smooth={};g("analysisLatency").textContent="—";
+  badgeText="";badgeUncertain=true;previousWinner="";winnerCount=0;shownExpression="";g("faceBadge").hidden=true;
+}
+clearScores();
+
+async function refresh(){
+  try{
+    const res=await fetch("/api/status"),status=await res.json();
+    if(!res.ok) throw Error(status.error);
+    modelReady=status.model_ready;modelError=status.model_error;detectReady=status.face_detector_ready;activeMode=status.model_mode;
+    const m=status.model_info||{};
+    const format=value=>typeof value==="number"?value.toLocaleString("uz-UZ").replace(/,/g," "):"—";
+    g("modelName").textContent=m.architecture==="CameraCNNv2"?"CNN v2":m.architecture||"CNN";
+    g("runMode").textContent=modelReady?(activeMode==="validated"?"Baholangan model":"Noldan o‘qitilgan CNN"):(modelError||"Model topilmadi");
+    g("modelParameters").textContent=format(m.parameters);
+    g("modelEpochs").textContent=format(m.training_epochs);
+    g("chosenEpoch").textContent=format(m.selected_epoch);
+    g("modelData").textContent=format(m.training_examples);
+    g("modelInput").textContent=m.input&&m.classes?m.input+" → "+m.classes+" sinf":"—";
+    g("modelDataNote").textContent=typeof m.external_photos==="number"?"Sinf: "+format(m.classroom_frames)+" kadr · Tashqi: "+format(m.external_photos)+" rasm":"";
+    if(!modelReady){g("prediction").textContent="Model kutilmoqda";g("predictionNote").textContent=modelError||"Model fayli topilmadi.";}
+  }catch(err){g("runMode").textContent=err.message||"Mahalliy server bilan aloqa uzildi.";}
+}
+
+async function scanFace(){
+  if(scanBusy||!detectReady||!media)return;
+  scanBusy=true;
+  const stamp=generation;
+  try{
+    const w=256,h=Math.max(32,Math.min(400,Math.round(w*video.videoHeight/video.videoWidth)));
+    if(sample.width!==w||sample.height!==h){sample.width=w;sample.height=h;}
+    mini.drawImage(video,0,0,w,h);
+    const rgba=mini.getImageData(0,0,w,h).data,pixels=new Uint8Array(w*h);
+    for(let i=0;i<pixels.length;i++)pixels[i]=Math.round(.299*rgba[i*4]+.587*rgba[i*4+1]+.114*rgba[i*4+2]);
+    const res=await fetch("/api/face",{method:"POST",body:pixels,headers:{"Content-Type":"application/octet-stream","X-Frame-Width":String(w),"X-Frame-Height":String(h)}});
+    if(stamp!==generation||g("manual").checked)return;
+    if(!res.ok)throw Error("Yuz detektori javob bermadi");
+    const {faces}=await res.json();
+    if(stamp!==generation||!media||g("manual").checked)return;
+    const rating=b=>b.w*b.h-.05*Math.hypot(b.x+b.w/2-.5,b.y+b.h/2-.5);
+    faces.sort((a,b)=>rating(b)-rating(a));
+    captureSafe=!!faces[0]&&(!faces[1]||faces[1].w*faces[1].h<.55*faces[0].w*faces[0].h);
+    if(!faces.length){
+      if(++misses>=2){stable=0;face=null;smooth={};clearScores();}
+      return;
+    }
+    const a=faces[0];
+    const l=Math.max(0,a.x-a.w*.12),t=Math.max(0,a.y-a.h*.18);
+    const r=Math.min(1,a.x+a.w*1.12),b=Math.min(1,a.y+a.h*1.10);
+    const candidate={x:l,y:t,w:r-l,h:b-t};
+    const near=face&&Math.hypot(candidate.x-face.x,candidate.y-face.y)<.11;
+    if(face&&!near){smooth={};clearScores();}
+    face=near?Object.fromEntries(["x","y","w","h"].map(k=>[k,.32*face[k]+.68*candidate[k]])):candidate;
+    faceUpdated=performance.now();stable=3;misses=0;
+  }catch(err){if(stamp===generation){face=null;stable=0;captureSafe=false;g("faceStatus").textContent=err.message;}}
+  finally{scanBusy=false;}
+}
+
+function rankScores(scores){return labels.slice().sort((a,b)=>scores[b]-scores[a]);}
+function transitionScores(previous,current,elapsed,previousRaw,previousRawCount){
+  const order=rankScores(current), raw=order[0];
+  const rawCount=previousRaw===raw?previousRawCount+1:1;
+  const margin=current[raw]-current[order[1]];
+  const old=labels.every(k=>Number.isFinite(previous[k]))?rankScores(previous)[0]:null;
+  const strong=(current[raw]>=.59&&margin>=.17);
+  const confirmedChange=raw!==old&&rawCount>=2&&margin>=.065;
+  const switchNow=!old||elapsed>470||(raw!==old&&(strong||confirmedChange));
+  const alpha=switchNow?1:Math.min(.76,Math.max(.30,1-Math.exp(-Math.max(1,elapsed)/145)));
+  const values=Object.fromEntries(labels.map(k=>[k,switchNow?current[k]:previous[k]+alpha*(current[k]-previous[k])]));
+  return {values,raw,rawCount};
+}
+
+async function predict(box){
+  busy=true;
+  const stamp=generation, revision=faceRevision, began=performance.now();
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),610);
+  try{
+    const pixels=readCrop(box);
+    const reply=await fetch("/api/predict",{method:"POST",body:pixels,signal:controller.signal,headers:{"Content-Type":"application/octet-stream","X-Prediction-View":"scores"}});
+    if(!reply.ok)throw Error("Taxmin vaqtincha ishlamadi.");
+    const {scores}=await reply.json();
+    const finished=performance.now();
+    if(stamp!==generation||revision!==faceRevision||!media||stable<3||finished-began>610)return;
+    const adjusted=transitionScores(smooth,scores,lastScoreAt?finished-lastScoreAt:Infinity,rawLeader,rawStreak);
+    smooth=adjusted.values;rawLeader=adjusted.raw;rawStreak=adjusted.rawCount;lastScoreAt=finished;
+    g("analysisLatency").textContent=Math.round(finished-began)+" ms";
+    const sorted=labels.toSorted((a,b)=>smooth[b]-smooth[a]), label=sorted[0],conf=smooth[label];
+    showExpressionGif(label);
+    winnerCount=label===previousWinner?winnerCount+1:1;previousWinner=label;
+    const uncertain=conf<.68||conf-smooth[sorted[1]]<.17||winnerCount<3;
+    badgeText=label+" · "+(conf*100).toFixed(1)+"%";badgeUncertain=uncertain;shownExpression=label;
+    g("prediction").textContent=label;
+    g("predictionNote").textContent="Eng yuqori ball: "+(conf*100).toFixed(1)+"%"+(uncertain?" · Ballar yaqin yoki taxmin hali barqaror emas.":" · Bu accuracy emas.");
+  }catch(err){if(stamp===generation&&revision===faceRevision&&err.name!=="AbortError"){
+    clearScores();g("prediction").textContent="Natija yo‘q";g("predictionNote").textContent=err.message;
+  }}
+  finally{clearTimeout(timeout);busy=false;}
+}
+
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const confettiPalette=["#64ecb1","#ffe065","#ff7fb1","#7fd7ff","#b6a3ff","#ff9858"];
+
+function expressionEffect(label,count,visible){
+  if(!visible||count<2)return "plain";
+  return label==="Jahldor"?"fire":label==="Xursand"?"party":"plain";
+}
+function effectHash(i){const x=Math.sin(i*127.1+311.7)*43758.5453123;return x-Math.floor(x);}
+function flame(context,x,y,w,h,phase){
+  const swing=Math.sin(phase)*w*.20;
+  const color=context.createLinearGradient(x,y-h,x,y);
+  color.addColorStop(0,"rgba(255,61,53,0)");
+  color.addColorStop(.26,"rgba(255,68,61,.92)");
+  color.addColorStop(.62,"#ff8e38");
+  color.addColorStop(1,"#ffdf7c");
+  context.fillStyle=color;context.beginPath();
+  context.moveTo(x-w*.46,y);
+  context.bezierCurveTo(x-w*.8,y-h*.19,x-w*.06,y-h*.49,x+swing,y-h);
+  context.bezierCurveTo(x+w*.13,y-h*.57,x+w*.89,y-h*.25,x+w*.43,y);
+  context.closePath();context.fill();
+}
+function fireFx(context,x,y,w,h,s,t){
+  context.save();
+  context.shadowColor="rgba(255,74,56,.56)";context.shadowBlur=14*s;
+  for(let side=0;side<2;side++){
+    for(let i=0;i<7;i++){
+      const index=side*7+i,phase=t*5+index*1.41;
+      const fx=side?x+w+7*s:x-7*s;
+      const fy=y+h*(.26+i*.12);
+      flame(context,fx,fy,(13+effectHash(index)*12)*s,(26+Math.sin(phase)*5+effectHash(index+42)*20)*s,phase);
+    }
+  }
+  context.shadowBlur=0;
+  for(let i=0;i<13;i++){
+    const age=(t*.9+effectHash(i+92))%1;
+    const side=i%2?1:-1;
+    const fx=x+w/2+side*(w/2+(9+effectHash(i+21)*28)*s)+Math.sin(age*5+i)*5*s;
+    const fy=y+h*(.35+.62*effectHash(i+4))-age*55*s;
+    context.globalAlpha=(1-age)*.9;context.fillStyle=i%2?"#ffd281":"#ff7458";
+    context.beginPath();context.arc(fx,fy,(1.3+effectHash(i+66)*1.6)*s,0,Math.PI*2);context.fill();
+  }
+  context.restore();
+}
+function balloon(context,x,y,r,color){
+  context.save();context.strokeStyle="rgba(234,255,247,.75)";context.lineWidth=Math.max(1,r*.09);
+  context.beginPath();context.moveTo(x,y+r*1.14);context.bezierCurveTo(x+r*.22,y+r*1.6,x-r*.28,y+r*1.88,x+r*.13,y+r*2.3);context.stroke();
+  const gradient=context.createRadialGradient(x-r*.31,y-r*.45,r*.07,x,y,r*1.1);
+  gradient.addColorStop(0,"#e4fff2");gradient.addColorStop(.36,color);gradient.addColorStop(1,color);
+  context.fillStyle=gradient;context.beginPath();context.ellipse(x,y,r*.79,r*1.04,0,0,Math.PI*2);context.fill();
+  context.fillStyle=color;context.beginPath();context.moveTo(x,y+r*.92);context.lineTo(x-r*.17,y+r*1.20);context.lineTo(x+r*.18,y+r*1.19);context.fill();
+  context.restore();
+}
+function partyFx(context,x,y,w,h,s,t){
+  context.save();
+  for(let i=0;i<6;i++){
+    const side=i%2?1:-1,layer=Math.floor(i/2), bob=Math.sin(t*1.9+i*1.8)*8*s;
+    const bx=x+w/2+side*(w/2+(18+layer*11)*s);
+    balloon(context,bx,y+h*(.13+layer*.23)+bob,(11+layer*2)*s,confettiPalette[i]);
+  }
+  // Small celebratory party poppers, with paper confetti outside the face.
+  for(let side of [-1,1]){
+    const cx=x+w/2+side*(w/2+21*s),cy=y+h*.92;
+    const paper=context.createLinearGradient(cx-11*s,cy-8*s,cx+11*s,cy+7*s);
+    paper.addColorStop(0,"#dc8bff");paper.addColorStop(.55,"#695ee8");paper.addColorStop(1,"#8cf4cb");
+    context.fillStyle=paper;context.beginPath();context.moveTo(cx-5*s,cy+9*s);context.lineTo(cx+7*s,cy-13*s);context.lineTo(cx-10*s,cy-7*s);context.closePath();context.fill();
+    for(let i=0;i<15;i++){
+      const age=(t*.77+effectHash(i+27))%1, angle=-Math.PI/2+side*(.25+.75*effectHash(i+54));
+      const reach=(15+effectHash(i+21)*80)*s*age;
+      const px=cx+Math.cos(angle)*reach,py=cy-13*s+Math.sin(angle)*reach+24*s*age*age;
+      context.save();context.translate(px,py);context.rotate(i+age*6*side);
+      context.globalAlpha=Math.min(1,(1-age)*2);context.fillStyle=confettiPalette[i%confettiPalette.length];
+      context.fillRect(-2.1*s,-1.7*s,4.2*s,3.4*s);context.restore();
+    }
+  }
+  context.restore();
+}
+function renderExpressionFx(context,box,width,height,mode,now){
+  if(mode!==effectMode){effectMode=mode;effectStarted=now;}
+  if(mode==="plain"||!box)return;
+  const px=box.x*width,py=box.y*height,w=box.w*width,h=box.h*height;
+  const scale=Math.max(.55,Math.min(1.6,width/760,w/118));
+  const time=reduceMotion.matches ? 0.4 :(now-effectStarted)/1000;
+  if(mode==="fire")fireFx(context,px,py,w,h,scale,time);
+  if(mode==="party")partyFx(context,px,py,w,h,scale,time);
+}
+
+function placeBadge(box, W, H, mode){
+  const badge=g("faceBadge"),stage=g("stage");
+  if(!box||stable<3||!face){badge.hidden=true;return;}
+  const fit=Math.min(stage.clientWidth/W,stage.clientHeight/H);
+  const imageWidth=W*fit,imageHeight=H*fit;
+  const offsetX=(stage.clientWidth-imageWidth)/2,offsetY=(stage.clientHeight-imageHeight)/2;
+  const center=box.x+box.w/2,asShown=g("mirror").checked?1-center:center;
+  badge.textContent=badgeText||(modelReady?"Tekshirilmoqda":"Yuz topildi");
+  badge.classList.toggle("uncertain",badgeUncertain);
+  badge.dataset.effect=mode;
+  badge.hidden=false;
+  const half=badge.offsetWidth/2+4;
+  badge.style.left=Math.max(half,Math.min(stage.clientWidth-half,offsetX+asShown*imageWidth))+"px";
+  badge.style.top=Math.round(Math.max(4,offsetY+box.y*imageHeight-badge.offsetHeight-7))+"px";
+}
+
+function paint(now){
+  if(!media)return;
+  if(video.readyState>=2){
+    const W=video.videoWidth,H=video.videoHeight;
+    if(display.width!==W||display.height!==H){display.width=W;display.height=H;}
+    ctx.drawImage(video,0,0,W,H);
+    const totalFrames=video.getVideoPlaybackQuality?.().totalVideoFrames;
+    if(now-lastFPS>1000){
+      const count=Number.isFinite(totalFrames)&&previousFrameTotal!==null?totalFrames-previousFrameTotal:null;
+      g("fps").textContent=count==null?"—":Math.max(0,Math.round(count*1000/(now-lastFPS)))+" fps";
+      lastFPS=now;previousFrameTotal=Number.isFinite(totalFrames)?totalFrames:null;
+    }
+    const manual=g("manual").checked;
+    const guide={x:.5-Math.min(.18,.24*H/W),y:.18,w:2*Math.min(.18,.24*H/W),h:.61};
+    if(manual){stable=3;face=guide;g("faceStatus").textContent="Qo‘lda: markaziy ramka";}
+    else {
+      if(now-lastScan>220&&!scanBusy){lastScan=now;void scanFace();}
+      if(face&&now-faceUpdated>1050){stable=0;face=null;smooth={};clearScores();}
+      g("faceStatus").textContent=stable>=3?"Apple Vision: yuz topildi":detectReady?"Yuz qidirilmoqda":"Detektor ulanmagan";
+      if(stable<3&&modelReady){g("prediction").textContent="Noaniq";g("predictionNote").textContent="Yuz topilmadi. Kameraga qarang.";}
+    }
+    const b=stable>=3&&face?face:guide;
+    const mode=expressionEffect(shownExpression,winnerCount,stable>=3&&!!face);
+    renderExpressionFx(ctx,stable>=3?face:null,W,H,mode,now);
+    ctx.strokeStyle=mode==="fire"?"#ff6257":mode==="party"?"#71f5a9":stable>=3?"#b3c0dc":"#a8b4dc";ctx.lineWidth=mode==="plain"?3:4;
+    ctx.setLineDash(stable>=3&&!manual?[]:[8,6]);ctx.strokeRect(b.x*W,b.y*H,b.w*W,b.h*H);ctx.setLineDash([]);
+    placeBadge(stable>=3?face:null,W,H,mode);
+    const freshVideo=!Number.isFinite(totalFrames)||totalFrames===0||totalFrames!==sentFrameTotal;
+    if(modelReady&&stable>=3&&face&&!busy&&freshVideo&&now-lastInference>135){
+      sentFrameTotal=totalFrames;lastInference=now;void predict(face);
+    }
+  }
+  requestId=requestAnimationFrame(paint);
+}
+
+function stop(){
+  generation++;cancelAnimationFrame(requestId);previousFrameTotal=null;sentFrameTotal=null;
+  if(media)for(const track of media.getTracks())track.stop();
+  media=null;video.srcObject=null;ctx.clearRect(0,0,display.width,display.height);
+  stable=0;face=null;smooth={};fpsFrames=0;lastMediaTime=-1;misses=0;faceUpdated=0;clearScores();
+  g("intro").hidden=false;g("toggle").textContent="Kamerani yoqish";
+  g("cameraState").textContent="Kamera o‘chiq";g("faceStatus").textContent="—";g("fps").textContent="—";
+  if(modelReady){g("prediction").textContent="Kamera o‘chiq";g("predictionNote").textContent="Taxmin uchun kamerani yoqing.";}
+}
+
+async function listCameras(){
+  if(!navigator.mediaDevices?.enumerateDevices)return;
+  try{
+    const select=g("device"), selected=select.value;
+    const all=await navigator.mediaDevices.enumerateDevices();
+    const cams=all.filter(x=>x.kind==="videoinput"&&x.deviceId);
+    const standard=document.createElement("option");standard.value="";standard.textContent="Standart kamera";
+    select.replaceChildren(standard,...cams.map((cam,i)=>{
+      const opt=document.createElement("option");opt.value=cam.deviceId;opt.textContent=cam.label?.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/i,"")||("Kamera "+(i+1));return opt;
+    }));
+    select.value=cams.some(cam=>cam.deviceId===selected)?selected:"";
+  }catch{}
+}
+
+async function startCamera(){
+  if(switching)return;
+  switching=true;
+  const b=g("toggle");b.disabled=true;g("device").disabled=true;
+  const selected=g("device").value;
+  if(media)stop();
+  try{
+    const constraints={width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}};
+    if(selected)constraints.deviceId={exact:selected};
+    else constraints.facingMode={ideal:"user"};
+    const stream=await navigator.mediaDevices.getUserMedia({video:constraints,audio:false});
+    media=stream;video.srcObject=stream;await video.play();generation++;
+    const track=stream.getVideoTracks()[0];
+    track.addEventListener("ended",()=>{if(media===stream){stop();g("cameraState").textContent="Kamera uzildi. Kamerani qayta tanlang.";void listCameras();}},{once:true});
+    g("intro").hidden=true;b.textContent="Kamerani o‘chirish";g("cameraState").textContent="Kamera faol";
+    lastFPS=performance.now();previousFrameTotal=null;sentFrameTotal=null;requestId=requestAnimationFrame(paint);
+    await listCameras();
+    const active=track.getSettings().deviceId;
+    if(active&&Array.from(g("device").options).some(o=>o.value===active))g("device").value=active;
+  }catch(err){
+    stop();
+    g("cameraState").textContent=err.name==="NotAllowedError"?"Kamera ruxsati berilmadi. Brauzer va macOS sozlamalarini tekshiring.":"Kamera ochilmadi. Qurilmani qayta tanlang.";
+    await listCameras();
+  }finally{switching=false;b.disabled=false;g("device").disabled=false;}
+}
+
+g("toggle").addEventListener("click",()=>{if(media)stop();else void startCamera();});
+g("mirror").addEventListener("change",()=>display.classList.toggle("mirror",g("mirror").checked));
+g("manual").addEventListener("change",()=>{stable=0;face=null;misses=0;smooth={};clearScores();});
+g("device").addEventListener("change",()=>{if(media)void startCamera();});
+g("refreshDevices").addEventListener("click",listCameras);
+navigator.mediaDevices?.addEventListener?.("devicechange",listCameras);
+void listCameras();
+let collecting=false,captureSafe=false;
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function readCrop(box){
+  cropCtx.drawImage(video,box.x*video.videoWidth,box.y*video.videoHeight,box.w*video.videoWidth,box.h*video.videoHeight,0,0,32,32);
+  const rgba=cropCtx.getImageData(0,0,32,32).data,pixels=new Uint8Array(1024);
+  for(let i=0;i<1024;i++)pixels[i]=Math.round(.299*rgba[4*i]+.587*rgba[4*i+1]+.114*rgba[4*i+2]);
+  return pixels;
+}
+async function captureStats(){
+  try{
+    const response=await fetch("/api/capture/status");
+    if(!response.ok)return;
+    const stats=await response.json();
+    g("captureTotals").textContent="Saqlangan: Xafa "+stats.clips.Xafa+" · Jahldor "+stats.clips.Jahldor+" · Oddiy "+stats.clips.Oddiy+" · Xursand "+stats.clips.Xursand;
+  }catch{}
+}
+async function captureClip(){
+  if(collecting)return;
+  const code=g("participant").value.trim().toUpperCase(),label=g("captureLabel").value;
+  function feedback(t){g("captureStatus").textContent=t;}
+  if(!/^P[0-9]{2,4}$/.test(code)){feedback("Odam kodini yozing, masalan P01.");return;}
+  if(!g("captureConsent").checked){feedback("Avval ishtirokchi roziligini belgilang.");return;}
+  if(!media||!face||!captureSafe||g("manual").checked){feedback("Kamerani yoqing va bitta asosiy yuzni markazga keltiring.");return;}
+  collecting=true;g("saveCapture").disabled=true;
+  const stamp=generation, output=new Uint8Array(8*1024);
+  try{
+    feedback(label+" ifodasini ushlab turing. Boshlashga tayyorlanmoqda…");
+    await delay(950);
+    let count=0, attempts=0;
+    while(count<8&&attempts<19){
+      if(!media||stamp!==generation||!g("captureConsent").checked)throw Error("Namuna bekor qilindi. Hech narsa saqlanmadi.");
+      attempts++;
+      if(face&&stable>=3&&captureSafe&&!g("manual").checked&&performance.now()-faceUpdated<650){
+        output.set(readCrop(face),count*1024);count++;
+        feedback(label+" · olinmoqda: "+count+"/8");
+      }
+      if(count<8)await delay(390);
+    }
+    if(count<8)throw Error("Yuz barqaror ko‘rinmadi. Hech narsa saqlanmadi.");
+    const res=await fetch("/api/capture",{method:"POST",body:output,headers:{
+      "Content-Type":"application/octet-stream","X-Participant-Code":code,
+      "X-Expression-Label":label,"X-Consent-Confirmed":"yes"
+    }});
+    const msg=await res.json();
+    if(!res.ok)throw Error(msg.error||"Namuna saqlanmadi.");
+    feedback(code+" · "+label+": 1 namuna saqlandi (8 kadr).");
+    await captureStats();
+  }catch(error){feedback(error.message);}
+  finally{collecting=false;g("saveCapture").disabled=false;}
+}
+
+g("saveCapture").addEventListener("click",()=>void captureClip());
+function setCaptureView(){
+  const visible=location.hash==="#namuna";
+  g("captureForm").hidden=!visible;
+  if(visible){g("captureForm").open=true;void captureStats();}
+}
+window.addEventListener("hashchange",setCaptureView);
+setCaptureView();
+
+window.addEventListener("pagehide",stop);
+refresh();setInterval(refresh,5000);
+if(location.hash==="#start-camera"){
+  history.replaceState(null,"",location.pathname+location.search);
+  void startCamera();
+}
+
+</script>
+</html>

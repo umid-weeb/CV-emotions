@@ -1,12 +1,43 @@
-# CV-emotions
+# CV-Emotions
 
-AI darsi uchun kameradagi yuz ifodasini to‘rt sinfga ajratadigan mahalliy demo: **Xursand, Oddiy, Jahldor, Xafa**. Apple Vision faqat yuzning joyini topadi. Ifodani noldan o‘qitilgan PyTorch CNN hisoblaydi. Bu model odamning ichki hissiyotini aniqlamaydi.
+[![Smoke tests](https://github.com/umid-weeb/CV-emotions/actions/workflows/smoke.yml/badge.svg)](https://github.com/umid-weeb/CV-emotions/actions/workflows/smoke.yml) [O‘zbekcha qo‘llanma](README.uz.md)
 
-## macOS’da ishga tushirish
+A real-time facial **expression** classifier built for a university AI course. I trained a small PyTorch CNN from random weights and integrated it into a browser-based camera demo on macOS. The app predicts one of four visible expressions; it does not infer how someone actually feels.
 
-Python 3.12 va Xcode Command Line Tools kerak. Agar Swift o‘rnatilmagan bo‘lsa, avval `xcode-select --install` buyrug‘ini bajaring.
+| Happy | Neutral | Angry | Sad |
+| :---: | :---: | :---: | :---: |
+| ![Happy animation](train/expression_gifs/happy.gif) | ![Neutral animation](train/expression_gifs/neutral.gif) | ![Angry animation](train/expression_gifs/angry.gif) | ![Sad animation](train/expression_gifs/sad.gif) |
 
-```sh
+*These are the dashboard’s output animations, not training images.*
+
+## How it works
+
+```text
+Browser camera → Apple Vision face box → 32 × 32 grayscale crop
+               → CameraCNNv2 → four class scores → label and animation
+```
+
+- **Model:** Three convolutional blocks and a four-output head, with **130,556 trainable parameters**. No pretrained weights were used for expression classification. Apple Vision only finds the face box.
+- **Training:** 3,047 examples, batch size 64, 90 epochs. Validation selected epoch 46. The public repo includes the selected checkpoint.
+- **Interface:** The camera view mirrors like a selfie camera. It shows the predicted label above the face, an expression animation, and live FPS and prediction-response timing. Normal demo mode does not save camera frames; processing stays on localhost.
+
+## Evaluation
+
+| FER-2013 held-out subset | Correct / total |
+| --- | ---: |
+| Overall | **170 / 300 (56.7%)** |
+| Happy | 49 / 75 |
+| Neutral | 15 / 75 |
+| Angry | 54 / 75 |
+| Sad | 52 / 75 |
+
+Neutral was the weakest class. A separate classroom check was 5/11 on held-out footage sources, **not** on a verified person-independent split. On-screen scores are not test accuracy. See the [model card](docs/MODEL_CARD.md) for the split, caveats, and what is needed to reproduce the training.
+
+## Run on macOS
+
+Requires Python 3.12 and Xcode Command Line Tools (`xcode-select --install` if needed).
+
+```bash
 git clone https://github.com/umid-weeb/CV-emotions.git
 cd CV-emotions
 python3.12 -m venv train/.venv
@@ -15,13 +46,18 @@ swiftc -O train/face_detector.swift -o train/face_detector
 train/.venv/bin/python train/camera_app.py
 ```
 
-Brauzerda [127.0.0.1:8765](http://127.0.0.1:8765) manzilini oching va kameraga ruxsat bering. Oddiy demo kadrlarni saqlamaydi va tashqi xizmatga yubormaydi. Qasddan `/#namuna` rejimida rozilik bilan olingan namunalar faqat mahalliy papkaga yoziladi. Kamera yonida tanlangan ifodaga mos multfilm animatsiyasi chiqadi.
+Open [localhost:8765](http://127.0.0.1:8765), start the camera, and grant browser permission. The dashboard runs with the included checkpoint, so no dataset download or retraining is required.
 
-## Model va baholash
+To run the checkpoint, camera API, and animation smoke tests without a webcam or the Swift helper:
 
-- **CameraCNNv2**: 130 556 parametr; 32×32 kulrang yuz kesimi → 4 sinf.
-- 3 047 trening namunasi: 3 005 tashqi rasm va 42 sinf kadri. Batch: 64. 90 epochdan validatsiya bo‘yicha 46-epoch tanlangan.
-- FER‑2013 test qismi: 170/300 (56,7%). Xursand 49/75, Oddiy 15/75, Jahldor 54/75, Xafa 52/75.
-- Sinfdagi ajratilgan kadrlar: 5/11; bu ishtirokchilar bo‘yicha mustaqil test emas. Jonli ballar accuracy emas.
+```bash
+train/.venv/bin/python -m unittest discover -s tests -v
+```
 
-Saqlangan vazn `train/run90/best_model.pt`, umumiy metrikalar `train/run90/result.json`, trening kodi `train/train_full90.py` ichida. Demo uchun qayta o‘qitish shart emas. Asl sinf rasmlari, videolari va individual natijalar ommaga chiqarilmagan. [Dataset tafsilotlari](data/README.md).
+| File | Role |
+| --- | --- |
+| [`train/model_v2.py`](train/model_v2.py) | CNN architecture |
+| [`train/train_full90.py`](train/train_full90.py) | Training, validation selection, and held-out evaluation |
+| [`train/camera_app.py`](train/camera_app.py) · [`train/camera.html`](train/camera.html) | Local API and dashboard |
+| [`train/run90/result.json`](train/run90/result.json) | Aggregate metrics and training history |
+| [`data/`](data/README.md) | FER-2013 provenance; classroom media is not published |

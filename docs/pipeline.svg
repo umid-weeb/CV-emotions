@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 206" role="img" aria-labelledby="title desc">
+  <title id="title">CV-Emotions inference pipeline</title>
+  <desc id="desc">A browser-camera frame is cropped around a face found by Apple Vision. A CNN trained from scratch classifies the 32 by 32 grayscale face crop into four expressions. Everything runs locally.</desc>
+  <rect x="1" y="1" width="1038" height="204" rx="18" fill="#0d1526" stroke="#344766" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="26" y="37" fill="#f8fafc" font-size="19" font-weight="650">Inference pipeline</text>
+    <text x="1014" y="37" fill="#9fc7fd" text-anchor="end" font-size="13" letter-spacing="1.2">LOCAL PROCESSING</text>
+    <g fill="#17243b" stroke="#455a7d">
+      <rect x="26" y="58" width="223" height="106" rx="10"/>
+      <rect x="281" y="58" width="223" height="106" rx="10"/>
+      <rect x="536" y="58" width="223" height="106" rx="10"/>
+      <rect x="791" y="58" width="223" height="106" rx="10"/>
+    </g>
+    <path d="M256 111h17m-5-5 5 5-5 5m243-5h17m-5-5 5 5-5 5m243-5h17m-5-5 5 5-5 5" fill="none" stroke="#9fc7fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#9fc7fd" font-size="12" letter-spacing="1.2">
+      <text x="42" y="84">01 / INPUT</text>
+      <text x="297" y="84">02 / FACE LOCATION</text>
+      <text x="552" y="84">03 / CLASSIFIER</text>
+      <text x="807" y="84">04 / OUTPUT</text>
+    </g>
+    <g fill="#f8fafc" font-size="19" font-weight="650">
+      <text x="42" y="115">Browser camera</text>
+      <text x="297" y="115">Apple Vision</text>
+      <text x="552" y="115">CameraCNNv2</text>
+      <text x="807" y="115">Four expressions</text>
+    </g>
+    <g fill="#c2d1e7" font-size="14">
+      <text x="42" y="142">Live video frame</text>
+      <text x="297" y="142">32 × 32 grayscale crop</text>
+      <text x="552" y="142">130,556 parameters</text>
+      <text x="807" y="142">Label and class scores</text>
+      <text x="26" y="188" font-size="13">Apple Vision locates the face; the custom CNN predicts the visible expression.</text>
+    </g>
+  </g>
+</svg>

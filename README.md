@@ -4,18 +4,9 @@
 
 A real-time facial **expression** classifier built for a university AI course. I trained a small PyTorch CNN from random weights and integrated it into a browser-based camera demo on macOS. The app predicts one of four visible expressions; it does not infer how someone actually feels.
 
-| Happy | Neutral | Angry | Sad |
-| :---: | :---: | :---: | :---: |
-| ![Happy animation](train/expression_gifs/happy.gif) | ![Neutral animation](train/expression_gifs/neutral.gif) | ![Angry animation](train/expression_gifs/angry.gif) | ![Sad animation](train/expression_gifs/sad.gif) |
-
-*These are the dashboard’s output animations, not training images.*
-
 ## How it works
 
-```text
-Browser camera → Apple Vision face box → 32 × 32 grayscale crop
-               → CameraCNNv2 → four class scores → label and animation
-```
+![Inference pipeline: browser camera, Apple Vision face box and grayscale crop, custom CNN, then expression scores.](docs/pipeline.svg)
 
 - **Model:** Three convolutional blocks and a four-output head, with **130,556 trainable parameters**. No pretrained weights were used for expression classification. Apple Vision only finds the face box.
 - **Training:** 3,047 examples, batch size 64, 90 epochs. Validation selected epoch 46. The public repo includes the selected checkpoint.
@@ -47,6 +38,8 @@ train/.venv/bin/python train/camera_app.py
 ```
 
 Open [localhost:8765](http://127.0.0.1:8765), start the camera, and grant browser permission. The dashboard runs with the included checkpoint, so no dataset download or retraining is required.
+
+The dashboard includes four optional visuals: [Happy](train/expression_gifs/happy.gif), [Neutral](train/expression_gifs/neutral.gif), [Angry](train/expression_gifs/angry.gif), and [Sad](train/expression_gifs/sad.gif). They are interface assets, not training images.
 
 To run the checkpoint, camera API, and animation smoke tests without a webcam or the Swift helper:
 
